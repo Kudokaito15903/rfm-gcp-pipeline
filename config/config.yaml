@@ -1,0 +1,45 @@
+# GCP Configuration for RFM Pipeline
+gcp:
+  project_id: "your-project-id"  # Update with your GCP project ID
+  region: "us-central1"
+  dataset_id: "rfm_analysis"  # BigQuery dataset ID
+  bucket_name: "bucket"  # GCS bucket name
+
+# BigQuery Tables
+tables:
+  orders_raw: "orders_raw"
+  rfm_features: "rfm_features"
+  customer_segments: "customer_segments"
+
+# GCS Paths
+gcs:
+  raw_data_path: "data/raw/"
+  processed_data_path: "data/processed/"
+
+# ML Configuration
+ml:
+  n_clusters: 5
+  random_state: 42
+  features:
+    - "Recency"
+    - "Frequency"
+    - "Monetary"
+
+# RFM Scoring Thresholds
+rfm_thresholds:
+  recency:
+    excellent: 30
+    good: 60
+    average: 90
+    poor: 180
+  frequency:
+    excellent: 50
+    good: 30
+    average: 15
+    poor: 5
+  monetary:
+    excellent: 5000
+    good: 2000
+    average: 1000
+    poor: 500
+
